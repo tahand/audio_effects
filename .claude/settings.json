@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv sync:*)", "Bash(uv lock --check:*)", "Bash(uv tree:*)", "Bash(uv pip list:*)",
+      "Bash(uv run pytest:*)", "Bash(uv run ruff check:*)", "Bash(uv run ruff format:*)",
+      "Bash(uv run pyright:*)", "Bash(uv run lint-imports:*)",
+      "Bash(uv run python -m audio_effects:*)", "Bash(uv run python spikes/:*)",
+      "Bash(uv run pyinstaller packaging/AudioEffects.spec:*)",
+      "Bash(uv run pyinstaller packaging\\AudioEffects.spec:*)",
+      "Bash(./dist/AudioEffects.exe --self-test:*)", "Bash(.\\dist\\AudioEffects.exe --self-test:*)",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git show:*)",
+      "Bash(git branch:*)", "Bash(git switch:*)", "Bash(git checkout -b:*)",
+      "Bash(git add:*)", "Bash(git commit:*)", "Bash(git fetch:*)", "Bash(git pull --ff-only:*)",
+      "Bash(git stash:*)",
+      "Bash(gh pr view:*)", "Bash(gh pr list:*)", "Bash(gh pr checks:*)",
+      "Bash(gh run list:*)", "Bash(gh run view:*)"
+    ],
+    "ask": [
+      "Bash(uv add:*)", "Bash(uv remove:*)", "Bash(uv lock:*)",
+      "Bash(git push:*)", "Bash(git rebase:*)", "Bash(git reset:*)", "Bash(git tag:*)",
+      "Bash(gh pr create:*)", "Bash(gh pr merge:*)", "Bash(gh release:*)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)", "Bash(git push -f:*)",
+      "Bash(git push origin main:*)", "Bash(git push origin HEAD:main:*)",
+      "Bash(uv publish:*)", "Bash(rm -rf:*)"
+    ]
+  }
+}

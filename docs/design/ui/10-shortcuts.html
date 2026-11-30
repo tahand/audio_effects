@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>10 Keyboard shortcuts dialog · Audio Effects wireframe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#e6e6e9;color:#1b1b1f;font:13px/1.4 "Segoe UI",Arial,sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:28px 0 8px}
+p.sub{margin:0 0 12px;color:#555;max-width:1280px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1.5px solid #222;border-radius:4px;background:#fff;font:inherit;color:#1b1b1f;white-space:nowrap}
+.btn.primary{background:#2b2b2b;color:#fff;font-weight:600}
+.note{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#000;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;vertical-align:middle;flex:none;font-style:normal}
+.notes{columns:2;column-gap:40px;font-size:12.5px;max-width:1280px;margin-top:16px;padding-left:0;list-style:none}
+.notes li{margin-bottom:8px;break-inside:avoid;display:flex;gap:8px}
+.muted{color:#666}
+.dialog{background:#fff;border:1px solid #555;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.28);width:860px}
+.dialog .dt{padding:14px 20px 8px;font-size:16px;font-weight:600;display:flex}
+.dialog .dt .x{margin-left:auto;font-size:14px;color:#555}
+.dialog .db{padding:4px 20px 16px;display:grid;grid-template-columns:1fr 1fr;gap:4px 32px}
+.dialog .df{padding:12px 20px;border-top:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f7f7f8;border-radius:0 0 6px 6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px}
+caption{text-align:left;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#444;padding:10px 0 4px}
+td{padding:4px 0;border-bottom:1px solid #eee;vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap}
+kbd{display:inline-block;border:1px solid #777;border-bottom-width:2px;border-radius:3px;padding:0 5px;font:11.5px Consolas,monospace;background:#f7f7f7;margin-left:2px}
+.star{font-weight:700}
+</style>
+</head>
+<body>
+<h1>10 · D7 Keyboard shortcuts</h1>
+<p class="sub">Opened with F1, the ⌨ toolbar button, or ≡ → <i>Keyboard shortcuts</i>. A read-only reference that matches §10.2 of the UI document. It uses real tables so screen readers can read it row by row.</p>
+
+<div class="dialog">
+  <div class="dt">Keyboard shortcuts<span class="x">✕</span></div>
+  <div class="db">
+    <div>
+      <table><caption>Files and app</caption>
+        <tr><td>Open folder</td><td><kbd>Ctrl</kbd><kbd>O</kbd></td></tr>
+        <tr><td>Search the file list</td><td><kbd>Ctrl</kbd><kbd>F</kbd></td></tr>
+        <tr><td>Refresh the file list</td><td><kbd>F5</kbd></td></tr>
+        <tr><td>Export</td><td><kbd>Ctrl</kbd><kbd>E</kbd></td></tr>
+        <tr><td>Settings</td><td><kbd>Ctrl</kbd><kbd>,</kbd></td></tr>
+        <tr><td>Show / hide the file list (narrow window)</td><td><kbd>Ctrl</kbd><kbd>L</kbd></td></tr>
+        <tr><td>Move between areas</td><td><kbd>F6</kbd> / <kbd>Shift</kbd><kbd>F6</kbd></td></tr>
+        <tr><td>Go to the newest notification</td><td><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd></td></tr>
+        <tr><td>This list</td><td><kbd>F1</kbd></td></tr>
+        <tr><td>Quit</td><td><kbd>Ctrl</kbd><kbd>Q</kbd></td></tr>
+      </table>
+      <table><caption>Listening</caption>
+        <tr><td>Play / pause</td><td><kbd>Space</kbd><span class="star">*</span> or <kbd>Ctrl</kbd><kbd>Space</kbd></td></tr>
+        <tr><td>Stop</td><td><kbd>Ctrl</kbd><kbd>.</kbd></td></tr>
+        <tr><td>Switch Original / Processed</td><td><kbd>B</kbd><span class="star">*</span> or <kbd>Ctrl</kbd><kbd>B</kbd></td></tr>
+        <tr><td>Seek 5 s / 1 s / 30 s (waveform focused)</td><td><kbd>←</kbd><kbd>→</kbd> / <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> / <kbd>PgUp</kbd><kbd>PgDn</kbd></td></tr>
+        <tr><td>Go to start / end (waveform focused)</td><td><kbd>Home</kbd> / <kbd>End</kbd></td></tr>
+      </table>
+    </div>
+    <div>
+      <table><caption>Effects</caption>
+        <tr><td>Add effect</td><td><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd></td></tr>
+        <tr><td>Next / previous effect</td><td><kbd>↓</kbd> / <kbd>↑</kbd></td></tr>
+        <tr><td>Open / close an effect</td><td><kbd>Enter</kbd> or <kbd>→</kbd> / <kbd>←</kbd></td></tr>
+        <tr><td>Turn the effect on / off</td><td><kbd>T</kbd><span class="star">*</span></td></tr>
+        <tr><td>Move the effect up / down</td><td><kbd>Alt</kbd><kbd>↑</kbd> / <kbd>Alt</kbd><kbd>↓</kbd></td></tr>
+        <tr><td>Remove the effect</td><td><kbd>Delete</kbd></td></tr>
+        <tr><td>More actions for the effect</td><td><kbd>Shift</kbd><kbd>F10</kbd></td></tr>
+        <tr><td>Undo applying a profile / removing an effect</td><td><kbd>Ctrl</kbd><kbd>Z</kbd></td></tr>
+        <tr><td>Slider: small / big step, min / max</td><td><kbd>←</kbd><kbd>→</kbd> / <kbd>PgUp</kbd><kbd>PgDn</kbd>, <kbd>Home</kbd><kbd>End</kbd></td></tr>
+      </table>
+      <table><caption>Profiles</caption>
+        <tr><td>Open the profile menu</td><td><kbd>Ctrl</kbd><kbd>P</kbd></td></tr>
+        <tr><td>Save the chain as a profile</td><td><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></td></tr>
+        <tr><td>Rename (in Manage profiles)</td><td><kbd>F2</kbd></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="df"><span class="muted" style="font-size:12px"><span class="star">*</span> Single-key shortcut. Works when you aren't typing, and can be turned off in Settings. <i class="note">1</i></span><span class="btn primary">Close</span></div>
+</div>
+
+<h2>Annotations</h2>
+<ol class="notes">
+<li><span class="note">1</span><span>Single-key shortcuts are marked and can be turned off (WCAG 2.1.4). Each one has a Ctrl-modified or Tab-and-Space alternative, so nothing is lost when they are off.</span></li>
+</ol>
+</body>
+</html>

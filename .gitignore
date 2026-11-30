@@ -31,6 +31,8 @@ MANIFEST
 #   before PyInstaller builds the exe, so as to inject date/other infos into it.
 *.manifest
 *.spec
+# Our spec is hand-written and committed (ADR 0007).
+!packaging/AudioEffects.spec
 
 # Installer logs
 pip-log.txt
@@ -221,3 +223,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Audio Effects
+#   Dev data root used with `--data-dir .\devdata` (profiles, settings, logs).
+devdata/
+#   Leftover export temp files from interrupted dev runs (ADR 0009).
+*.aefx-tmp

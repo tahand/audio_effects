@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>04 Export – bar states and error dialogs · Audio Effects wireframe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#e6e6e9;color:#1b1b1f;font:13px/1.4 "Segoe UI",Arial,sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:28px 0 8px}
+p.sub{margin:0 0 12px;color:#555;max-width:1280px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#444;margin-bottom:16px;align-items:center}
+.legend .btn{height:22px;font-size:11px}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1.5px solid #222;border-radius:4px;background:#fff;font:inherit;color:#1b1b1f;white-space:nowrap}
+.btn.primary{background:#2b2b2b;color:#fff;font-weight:600}
+.btn.dis{border-color:#bbb;color:#999;background:#f3f3f3}
+.btn.sm{height:28px;padding:0 8px;font-size:12px}
+.select{height:32px;border:1.5px solid #222;border-radius:4px;background:#fff;padding:0 8px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.select:after{content:"▾";margin-left:4px}
+.select.dis{border-color:#bbb;color:#999;background:#f3f3f3}
+.note{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#000;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;vertical-align:middle;flex:none;font-style:normal}
+.notes{columns:2;column-gap:40px;font-size:12.5px;max-width:1280px;margin-top:16px;padding-left:0;list-style:none}
+.notes li{margin-bottom:8px;break-inside:avoid;display:flex;gap:8px}
+.muted{color:#666}
+.link{text-decoration:underline;font-weight:600}
+.cap{font-size:12px;font-weight:700;margin:16px 0 6px;color:#333;display:flex;gap:6px;align-items:center}
+.exportbar{width:980px;height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border:1px solid #bbb;background:#fff}
+.progress{height:10px;border:1.5px solid #222;border-radius:5px;background:#fff;position:relative;overflow:hidden;flex:1;min-width:200px}
+.progress b{position:absolute;left:0;top:0;bottom:0;background:#333}
+.toast{width:380px;background:#fff;border:1px solid #555;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:12.5px}
+.toast .x{margin-left:auto;border:1.5px solid #222;border-radius:4px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:none}
+.gallery{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.dialog{background:#fff;border:1px solid #555;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.28);width:480px}
+.dialog .dt{padding:14px 16px 4px;font-size:16px;font-weight:600;display:flex;gap:8px;align-items:center}
+.dialog .db{padding:8px 16px 16px;font-size:13px}
+.dialog .db p{margin:0 0 10px}
+.dialog .df{padding:12px 16px;border-top:1px solid #ddd;display:flex;justify-content:flex-end;gap:8px;background:#f7f7f8;border-radius:0 0 6px 6px}
+.dialog .x{margin-left:auto;font-size:14px;color:#555}
+.details{border:1.5px solid #222;border-radius:4px;padding:6px 8px;font-size:12px}
+.mono{font-family:Consolas,monospace;font-size:11.5px;color:#333;background:#f3f3f3;padding:6px;margin-top:6px;border-radius:3px}
+.focus{outline:2px solid #000;outline-offset:2px}
+</style>
+</head>
+<body>
+<h1>04 · Export – bar states, notifications and error dialogs</h1>
+<p class="sub">The export bar sits at the bottom of the workspace (wireframe 02) and is always visible. Export starts with one click because the final name is shown before you click (refinement R1). Use case UC-04; processes P2 and ST-2; rules BR-02 to BR-09.</p>
+<div class="legend"><span><span class="btn">Button</span> interactive</span><span><span class="btn dis">Disabled</span> disabled with reason</span><span><span class="btn focus">Focused</span> default/focused button</span><span><span class="note">1</span> annotation</span></div>
+
+<div class="cap">A · Disabled: no file loaded <i class="note">1</i></div>
+<div class="exportbar"><span class="muted">Load a file to export</span><span class="sp"></span><span class="muted">Format</span><span class="select">Same as source</span><span class="btn dis">Export</span></div>
+
+<div class="cap">B · Disabled: file loaded, but no effect is on</div>
+<div class="exportbar"><span class="muted">Turn on at least one effect to export</span><span class="sp"></span><span class="muted">Format</span><span class="select">Same as source (MP3)</span><span class="btn dis">Export</span></div>
+
+<div class="cap">C · Ready <i class="note">2</i></div>
+<div class="exportbar"><span>Saves as <b>voice_effect_1.mp3</b> <span class="muted">in D:\Samples\Podcast</span></span><span class="sp"></span><span class="muted">Format</span><span class="select">Same as source (MP3)</span><span class="btn primary">Export</span></div>
+
+<div class="cap">D · Ready, format overridden to WAV, limiter turned off in Settings <i class="note">3</i></div>
+<div class="exportbar"><span>Saves as <b>voice_effect.wav</b> <span class="muted">in D:\Samples\Podcast</span></span><span class="muted">⚠ Limiter off – may clip · <span class="link">Settings</span></span><span class="sp"></span><span class="muted">Format</span><span class="select">WAV</span><span class="btn primary">Export</span></div>
+
+<div class="cap">E · Running <i class="note">4</i></div>
+<div class="exportbar"><span style="white-space:nowrap">Exporting <b>voice_effect_1.mp3</b>…</span><div class="progress"><b style="width:42%"></b></div><span style="font-variant-numeric:tabular-nums">42 %</span><span class="select dis">Same as source (MP3)</span><span class="btn">Cancel</span></div>
+
+<div class="cap">E2 · Running, chain has a whole-clip effect (first phase)</div>
+<div class="exportbar"><span style="white-space:nowrap">Preparing <b>voice_effect_1.mp3</b>…</span><div class="progress"><b style="width:18%;left:30%"></b></div><span class="muted">working</span><span class="select dis">Same as source (MP3)</span><span class="btn">Cancel</span></div>
+
+<div class="cap">F · Done: the bar moves on to the next free name, and a toast confirms <i class="note">5</i></div>
+<div class="exportbar"><span>Saves as <b>voice_effect_2.mp3</b> <span class="muted">in D:\Samples\Podcast</span></span><span class="sp"></span><span class="muted">Format</span><span class="select">Same as source (MP3)</span><span class="btn primary">Export</span></div>
+
+<h2>Notifications</h2>
+<div class="gallery">
+  <div><div class="cap">Success</div><div class="toast">✓ <span>Saved <b>voice_effect_1.mp3</b></span><span class="btn sm">Show in folder</span><span class="x">✕</span></div></div>
+  <div><div class="cap">Success, saved to another folder</div><div class="toast">✓ <span>Saved <b>voice_effect.mp3</b> in C:\Users\…\Music</span><span class="btn sm">Show in folder</span><span class="x">✕</span></div></div>
+  <div><div class="cap">Cancelled</div><div class="toast">ℹ <span>Export cancelled. Nothing was saved.</span><span class="x">✕</span></div></div>
+</div>
+
+<h2>D1 · Export error dialogs</h2>
+<div class="gallery">
+  <div>
+    <div class="cap">Read-only folder / access denied <i class="note">6</i></div>
+    <div class="dialog">
+      <div class="dt">⊗ Can't save here<span class="x">✕</span></div>
+      <div class="db">
+        <p>Can't save <b>voice_effect_1.mp3</b> to <b>D:\Samples\Podcast</b>. The folder is read-only or you don't have permission to write to it.</p>
+        <p class="muted">Your original file hasn't been changed.</p>
+      </div>
+      <div class="df"><span class="btn primary focus">Choose another folder…</span><span class="btn">Close</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="cap">Disk full</div>
+    <div class="dialog">
+      <div class="dt">⊗ Not enough space<span class="x">✕</span></div>
+      <div class="db">
+        <p>There isn't enough space on <b>D:</b> to save this file (about 34 MB needed).</p>
+        <p class="muted">Nothing was saved and your original file hasn't been changed.</p>
+      </div>
+      <div class="df"><span class="btn primary focus">Choose another folder…</span><span class="btn">Close</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="cap">Encoding failed <i class="note">7</i></div>
+    <div class="dialog">
+      <div class="dt">⊗ Couldn't create the MP3<span class="x">✕</span></div>
+      <div class="db">
+        <p>Something went wrong while encoding <b>voice_effect_1.mp3</b>. Nothing was saved and your original file hasn't been changed.</p>
+        <div class="details">▸ Details<div class="mono">EncoderError: LAME returned -3 at frame 81920 (see log 2026-11-30 14:02:11)</div><div style="margin-top:6px"><span class="btn sm">Copy details</span></div></div>
+      </div>
+      <div class="df"><span class="btn primary focus">Export as WAV instead</span><span class="btn">Close</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="cap">Closing the window during an export <i class="note">8</i></div>
+    <div class="dialog" style="width:420px">
+      <div class="dt">An export is still running</div>
+      <div class="db"><p>voice_effect_1.mp3 is 42 % done. If you quit now, it won't be saved.</p></div>
+      <div class="df"><span class="btn primary focus">Keep exporting</span><span class="btn">Cancel export and quit</span></div>
+    </div>
+  </div>
+</div>
+
+<h2>Annotations</h2>
+<ol class="notes">
+<li><span class="note">1</span><span><b>Disabled reasons</b> are shown as text in the bar (and the tooltip), so users never wonder why Export is grey (BR-08).</span></li>
+<li><span class="note">2</span><span><b>Proposed name</b>: lowest free <code>_n</code>, checked case-insensitively against the output extension (BR-02, BR-03). Clicking Export (or Ctrl+E) is the confirmation.</span></li>
+<li><span class="note">3</span><span><b>Format override</b>: Same as source (X) · WAV · FLAC · MP3. Changing it recomputes the name (here no voice_effect.wav exists yet). The last choice is remembered. The limiter-off hint appears only when the limiter is off in Settings.</span></li>
+<li><span class="note">4</span><span><b>Running</b>: determinate progress; the format is locked; Cancel deletes the temp file (BR-05). The rest of the window stays usable; edits made now don't affect this export (it uses the snapshot taken at the start; the tooltip says so). Announced to screen readers at start and finish.</span></li>
+<li><span class="note">5</span><span><b>Done</b>: the toast always shows the <b>final</b> name, which can differ if a file appeared meanwhile (BR-04). The new file appears in the list with a "New" tag but isn't loaded.</span></li>
+<li><span class="note">6</span><span><b>Choose another folder…</b> (default button) opens the folder picker; the name is recomputed there and the export reruns for this one time only. The library doesn't change (decision 7).</span></li>
+<li><span class="note">7</span><span>Technical details are collapsed and copyable; the main message stays in plain English. "Export as WAV instead" retries with a WAV override.</span></li>
+<li><span class="note">8</span><span>The only time closing the app asks for confirmation. The safe choice is the default.</span></li>
+</ol>
+</body>
+</html>

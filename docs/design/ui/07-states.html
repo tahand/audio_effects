@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>07 Empty, loading and error states · Audio Effects wireframe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#e6e6e9;color:#1b1b1f;font:13px/1.4 "Segoe UI",Arial,sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:32px 0 10px}
+p.sub{margin:0 0 12px;color:#555;max-width:1280px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#444;margin-bottom:16px;align-items:center}
+.legend .btn{height:22px;font-size:11px}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1.5px solid #222;border-radius:4px;background:#fff;font:inherit;color:#1b1b1f;white-space:nowrap}
+.btn.primary{background:#2b2b2b;color:#fff;font-weight:600}
+.btn.sm{height:28px;padding:0 8px;font-size:12px}
+.btn.icon{width:28px;padding:0;justify-content:center;height:28px}
+.btn.dis{border-color:#bbb;color:#999;background:#f3f3f3}
+.field{height:32px;border:1.5px solid #222;border-radius:4px;background:#fff;padding:0 8px;display:flex;align-items:center;gap:6px}
+.note{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#000;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;vertical-align:middle;flex:none;font-style:normal}
+.notes{columns:2;column-gap:40px;font-size:12.5px;max-width:1280px;margin-top:16px;padding-left:0;list-style:none}
+.notes li{margin-bottom:8px;break-inside:avoid;display:flex;gap:8px}
+.muted{color:#666}
+.link{text-decoration:underline;font-weight:600}
+.gallery{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.cap{font-size:12px;font-weight:700;margin:0 0 6px;color:#333;display:flex;gap:6px;align-items:center}
+.frame{background:#fff;border:1px solid #999;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.lib{width:300px;height:300px;background:#f7f7f8;display:flex;flex-direction:column}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:20px;color:#333}
+.empty .ic{font-size:28px;line-height:1}
+.empty .hl{font-size:15px;font-weight:600}
+table.files{width:100%;border-collapse:collapse;font-size:12px}
+table.files th{text-align:left;font-weight:600;border-bottom:1px solid #bbb;padding:4px 8px;background:#efefef}
+table.files td{padding:0 8px;height:28px;border-bottom:1px solid #eaeaea;white-space:nowrap}
+table.files td.r,table.files th.r{text-align:right}
+.ph{color:#999;letter-spacing:2px}
+.sbar{height:24px;border-top:1px solid #d0d0d0;font-size:11px;color:#555;display:flex;align-items:center;padding:0 8px;margin-top:auto}
+.wsx{width:620px;background:#fff}
+.fh{display:flex;align-items:baseline;gap:12px;padding:10px 14px 6px}
+.fh b{font-size:15px}
+.wave{height:110px;margin:0 14px 12px;border:1px solid #bbb;border-radius:4px;position:relative;display:flex;align-items:center;justify-content:center;color:#555;gap:8px}
+.env{position:absolute;left:8px;right:8px;top:12px;bottom:8px;background:repeating-linear-gradient(90deg,#a5a5a5 0 2px,transparent 2px 4px);clip-path:polygon(0 46%,10% 20%,20% 35%,30% 10%,40% 30%,50% 15%,60% 35%,70% 12%,80% 30%,90% 20%,100% 46%,100% 54%,90% 80%,80% 70%,70% 88%,60% 65%,50% 85%,40% 70%,30% 90%,20% 65%,10% 80%,0 54%)}
+.env.dim{opacity:.4}
+.hatch{position:absolute;top:12px;bottom:8px;right:8px;width:55%;background:repeating-linear-gradient(45deg,#ddd 0 4px,transparent 4px 9px);border-left:1px dashed #888}
+.overlay-label{position:absolute;right:12px;top:4px;font-size:11px;background:#fff;border:1px solid #888;padding:0 6px;border-radius:3px}
+.banner{display:flex;gap:10px;align-items:center;padding:8px 12px;margin:0 14px 10px;border:1px solid #888;border-left:5px solid #222;background:#f1f1f1;font-size:12.5px}
+.banner.err{border-left-width:8px;font-weight:600}
+.banner .x{margin-left:auto}
+.spinner{width:16px;height:16px;border:2px solid #bbb;border-top-color:#000;border-radius:50%;display:inline-block}
+.progress{height:8px;border:1.5px solid #222;border-radius:4px;background:#fff;position:relative;overflow:hidden;width:200px}
+.progress b{position:absolute;left:0;top:0;bottom:0;background:#333}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid #999;border-radius:12px;padding:2px 10px;color:#333;background:#f4f4f4;height:24px}
+.chip.btnchip{border:1.5px solid #222;background:#fff;font-weight:600}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.card{border:1px solid #bdbdbd;border-radius:6px;background:#fff;width:620px}
+.card.unknown{border:2px dashed #444}
+.card .hd{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px}
+.card .bd{padding:0 16px 12px 52px;font-size:12.5px}
+.handle{color:#444;font-size:14px;letter-spacing:-3px;width:20px;text-align:center;border:1.5px dashed #888;border-radius:3px;height:24px;line-height:22px}
+.dropline{height:0;border-top:3px solid #000;width:620px;margin:6px 0;position:relative}
+.dropline:before{content:"";position:absolute;left:-4px;top:-6px;width:9px;height:9px;border-radius:50%;background:#000}
+.lift{box-shadow:0 6px 16px rgba(0,0,0,.3);transform:translateX(12px)}
+.toast{width:380px;background:#fff;border:1px solid #555;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:12.5px}
+.toast.err{border-width:2px}
+.toast .x{margin-left:auto;border:1.5px solid #222;border-radius:4px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:none}
+</style>
+</head>
+<body>
+<h1>07 · Empty, loading and error states</h1>
+<p class="sub">A gallery of the states in §8 of the UI document, shown region by region. The rule for every error: say what happened, reassure about the original where relevant, offer the next step, keep the previous state (BR-20). States never rely on colour alone: each has an icon and text.</p>
+<div class="legend"><span><span class="btn">Button</span> interactive</span><span>Thick left bar = banner (persistent, in-region)</span><span><span class="note">1</span> annotation</span></div>
+
+<h2>Library pane</h2>
+<div class="gallery">
+  <div><div class="cap">Scanning: names first, details fill in <i class="note">1</i></div>
+    <div class="frame lib">
+      <div style="padding:8px"><div class="field" style="color:#777">🔍 Filter files</div></div>
+      <table class="files"><tr><th>Name ▴</th><th class="r">Length</th><th>Format</th></tr>
+        <tr><td>ambience-rain.flac</td><td class="r">2:45</td><td>FLAC</td></tr>
+        <tr><td>interview-ep12.wav</td><td class="r">24:10</td><td>WAV</td></tr>
+        <tr><td>intro-music.mp3</td><td class="r ph">…</td><td class="ph">…</td></tr>
+        <tr><td>laugh-track.ogg</td><td class="r ph">…</td><td class="ph">…</td></tr>
+        <tr><td>outro-jingle.mp3</td><td class="r ph">…</td><td class="ph">…</td></tr>
+      </table>
+      <div class="sbar"><span class="spinner" style="width:10px;height:10px;margin-right:6px"></span>Reading file details… 2 / 12</div>
+    </div></div>
+  <div><div class="cap">Folder has no supported files</div>
+    <div class="frame lib"><div class="empty"><div class="ic">🎵</div><div class="hl">No WAV, FLAC, OGG or MP3 files here</div><div class="muted">Other files and subfolders aren't shown.</div><span class="btn">Open another folder…</span></div></div></div>
+  <div><div class="cap">Filter has no match</div>
+    <div class="frame lib">
+      <div style="padding:8px"><div class="field">🔍 interviw<span class="sp"></span><span class="btn icon" style="width:22px;height:22px">✕</span></div></div>
+      <div class="empty"><div class="hl">No files match "interviw"</div><span class="btn">Clear filter</span></div></div></div>
+  <div><div class="cap">Folder disappeared (USB removed) <i class="note">2</i></div>
+    <div class="frame lib">
+      <div class="banner err" style="margin:8px">⊗ This folder is no longer available.</div>
+      <div class="empty"><span class="btn primary">Open folder…</span></div></div></div>
+</div>
+
+<h2>Workspace: file loading</h2>
+<div class="gallery">
+  <div><div class="cap">Decoding <i class="note">3</i></div>
+    <div class="frame wsx"><div class="fh"><b>interview-ep12.wav</b><span class="muted">24:10 · WAV · 48 kHz · Stereo</span></div>
+      <div class="wave"><span class="spinner"></span>Loading interview-ep12.wav… <div class="progress"><b style="width:35%"></b></div></div></div></div>
+  <div><div class="cap">Long file (&gt; 15 min): non-blocking warning <i class="note">4</i></div>
+    <div class="frame wsx"><div class="fh"><b>interview-ep12.wav</b><span class="muted">24:10 · WAV · 48 kHz · Stereo</span></div>
+      <div class="banner">⚠ This file is 24 minutes long. Previews may be slower and use more memory (about 1.1 GB).<span class="x btn icon">✕</span></div>
+      <div class="wave"><div class="env"></div></div></div></div>
+  <div><div class="cap">Over the 30-minute limit: not loaded</div>
+    <div class="frame wsx"><div class="fh"><b>voice.mp3</b><span class="muted">3:12 · MP3 192 kbps · 44.1 kHz · Stereo</span></div>
+      <div class="banner err">⊗ Files longer than 30 minutes aren't supported yet. interview-full.wav is 47 minutes. voice.mp3 is still loaded.<span class="x btn icon">✕</span></div>
+      <div class="wave"><div class="env"></div></div></div></div>
+  <div><div class="cap">Decode failed: previous file stays loaded <i class="note">5</i></div>
+    <div class="frame wsx"><div class="fh"><b>voice.mp3</b><span class="muted">3:12 · MP3 192 kbps · 44.1 kHz · Stereo</span></div>
+      <div class="banner err">⊗ Couldn't open take3.mp3. The file may be damaged or in an unsupported format. Your previous file is still loaded.<span class="link" style="font-weight:600">Details</span><span class="x btn icon">✕</span></div>
+      <div class="wave"><div class="env"></div></div></div></div>
+  <div><div class="cap">Loaded file moved or deleted outside the app</div>
+    <div class="frame wsx"><div class="fh"><b>voice.mp3</b><span class="muted">3:12 · MP3</span></div>
+      <div class="banner">⚠ voice.mp3 was moved or deleted. You can keep listening and export, but you can't reload it.<span class="x btn icon">✕</span></div></div></div>
+</div>
+
+<h2>Preview status chip (ST-1) and waveform during rendering</h2>
+<div class="row" style="margin-bottom:12px">
+  <span class="chip">— No effects</span>
+  <span class="chip"><span class="spinner" style="width:11px;height:11px"></span> Updating preview…</span>
+  <span class="chip"><span class="spinner" style="width:11px;height:11px"></span> Rendering full clip 45 %</span>
+  <span class="chip">✓ Preview up to date</span>
+  <span class="chip btnchip">⚠ Preview failed – Retry</span><i class="note">6</i>
+</div>
+<div class="gallery">
+  <div><div class="cap">Phase B running: processed overlay only where rendered</div>
+    <div class="frame wsx" style="padding-top:10px"><div class="wave"><div class="env"></div><div class="hatch"></div></div></div></div>
+  <div><div class="cap">Stale: render failed, last good version still playing</div>
+    <div class="frame wsx" style="padding-top:10px"><div class="wave"><div class="env dim"></div><span class="overlay-label">Out of date</span></div></div></div>
+</div>
+
+<h2>Effect chain</h2>
+<div class="gallery" style="flex-direction:column;gap:12px">
+  <div><div class="cap">Unknown effect (from a newer profile) <i class="note">7</i></div>
+    <div class="card unknown"><div class="hd"><span class="handle">⠿⠿</span><b>⚠ Unknown effect: shimmer</b><span class="sp"></span><span class="btn icon">✕</span></div>
+      <div class="bd muted">This profile was made with a newer version of Audio Effects. This effect will be skipped.</div></div></div>
+  <div><div class="cap">Dragging a card: lifted card and drop line <i class="note">8</i></div>
+    <div class="card"><div class="hd"><span class="handle">⠿⠿</span>▸ <b>Reverb</b><span class="muted" style="font-size:12px">Room 90 % · Wet 45 %</span></div></div>
+    <div class="dropline"></div>
+    <div class="card lift"><div class="hd"><span class="handle">⠿⠿</span>▸ <b>High-pass filter</b><span class="muted" style="font-size:12px">Cut-off 200 Hz</span></div></div>
+    <div class="card" style="margin-top:8px"><div class="hd"><span class="handle">⠿⠿</span>▸ <b>Echo</b><span class="muted" style="font-size:12px">240 ms · Repeats 25 %</span></div></div></div>
+  <div><div class="cap">Limit reached (32 effects)</div>
+    <div class="row"><span class="btn dis">＋ Add effect</span><span class="muted">Tooltip: "A chain can have up to 32 effects."</span></div></div>
+</div>
+
+<h2>Notifications (toasts)</h2>
+<div class="gallery">
+  <div><div class="cap">Info (6 s)</div><div class="toast">ℹ <span>Recent folders cleared.</span><span class="x">✕</span></div></div>
+  <div><div class="cap">Success with action (10 s)</div><div class="toast">✓ <span>Saved <b>voice_effect_1.mp3</b></span><span class="btn sm">Show in folder</span><span class="x">✕</span></div></div>
+  <div><div class="cap">Undo after applying a profile <i class="note">9</i></div><div class="toast">ℹ <span>Applied <b>Radio voice</b>.</span><span class="btn sm">Undo</span><span class="muted" style="font-size:11px">Ctrl+Z</span><span class="x">✕</span></div></div>
+  <div><div class="cap">Undo after removing an effect</div><div class="toast">ℹ <span>Removed <b>Reverb</b>.</span><span class="btn sm">Undo</span><span class="muted" style="font-size:11px">Ctrl+Z</span><span class="x">✕</span></div></div>
+  <div><div class="cap">Warning (10 s)</div><div class="toast">⚠ <span>1 effect in "Shimmer pad" isn't available and will be skipped.</span><span class="x">✕</span></div></div>
+  <div><div class="cap">Warning: audio device</div><div class="toast">⚠ <span>No audio output found. Check your speakers or headphones, then press Play.</span><span class="x">✕</span></div></div>
+  <div><div class="cap">Error (stays until closed)</div><div class="toast err">⊗ <span>Can't open D:\Locked. You may not have permission to read it.</span><span class="x">✕</span></div></div>
+  <div><div class="cap">Launch: corrupt profile skipped</div><div class="toast">⚠ <span>1 profile couldn't be read and was skipped.</span><span class="btn sm">Open logs folder</span><span class="x">✕</span></div></div>
+  <div><div class="cap">Launch: portable folder read-only</div><div class="toast">ℹ <span>The app's folder is read-only, so settings are saved in your user profile instead.</span><span class="x">✕</span></div></div>
+  <div><div class="cap">Launch: profiles migrated (once)</div><div class="toast">ℹ <span>Your profiles were updated for this version. A backup was kept.</span><span class="btn sm">Open data folder</span><span class="x">✕</span></div></div>
+</div>
+
+<h2>Annotations</h2>
+<ol class="notes">
+<li><span class="note">1</span><span><b>Progressive scan</b>: rows keep their final height, so nothing jumps when details arrive. Rows can be loaded before their details are ready.</span></li>
+<li><span class="note">2</span><span>A missing folder is detected on refresh or when the window regains focus. The list is cleared, and the loaded file (if any) keeps playing from memory.</span></li>
+<li><span class="note">3</span><span><b>Decoding</b>: spinner straight away, a determinate bar after 1 s if progress is known. The previous file stays playable until the new one is ready; selecting another file cancels this decode.</span></li>
+<li><span class="note">4</span><span><b>Long-file warning</b> (decision 8): shown above 15 minutes; dismissible; processing continues. Files over 30 minutes are refused with the error banner next to it.</span></li>
+<li><span class="note">5</span><span>Errors appear <b>in the region</b> they affect, name the file, and keep the previous state (UC-02 1b). Technical details are behind "Details" and in the log.</span></li>
+<li><span class="note">6</span><span><b>Status chip</b> states map 1:1 to ST-1 (No effects = Bypassed). The failed state is a button that retries the render. Only the settled states (up to date, failed) are announced to screen readers.</span></li>
+<li><span class="note">7</span><span><b>Unknown effect</b> card: dashed outline, warning icon and text. It can be removed or moved but has no settings. It doesn't count as "an effect that is on" for Export.</span></li>
+<li><span class="note">8</span><span><b>Drag-reorder</b>: the dragged card lifts with a shadow, a heavy line with a dot marks the drop position, and Esc cancels. The keyboard alternative is Alt+↑/↓ (WCAG 2.5.7).</span></li>
+<li><span class="note">9</span><span><b>Undo</b> is available from the toast and from Ctrl+Z until the next chain edit, so it doesn't depend on the toast's timer. Timers pause on hover and focus.</span></li>
+</ol>
+</body>
+</html>

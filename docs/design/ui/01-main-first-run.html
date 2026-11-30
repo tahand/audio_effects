@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>01 Main window – first run · Audio Effects wireframe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#e6e6e9;color:#1b1b1f;font:13px/1.4 "Segoe UI",Arial,sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:28px 0 8px}
+p.sub{margin:0 0 12px;color:#555;max-width:1280px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#444;margin-bottom:16px;align-items:center}
+.legend .btn{height:22px;font-size:11px}
+.win{width:1280px;height:720px;background:#fff;border:1px solid #666;display:flex;flex-direction:column;box-shadow:0 4px 16px rgba(0,0,0,.2);position:relative;overflow:hidden}
+.titlebar{height:30px;flex:none;display:flex;align-items:center;padding:0 12px;background:#efefef;border-bottom:1px solid #ccc;font-size:12px}
+.titlebar .wc{margin-left:auto;letter-spacing:14px;color:#555}
+.toolbar{height:44px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #d0d0d0;background:#f7f7f8}
+.main{flex:1;display:flex;min-height:0}
+.lib{width:300px;flex:none;border-right:1px solid #d0d0d0;background:#f7f7f8;display:flex;flex-direction:column}
+.ws{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+.statusbar{height:24px;flex:none;border-top:1px solid #d0d0d0;background:#f7f7f8;font-size:11px;color:#555;display:flex;gap:20px;align-items:center;padding:0 12px}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1.5px solid #222;border-radius:4px;background:#fff;font:inherit;color:#1b1b1f;white-space:nowrap}
+.btn.primary{background:#2b2b2b;color:#fff;font-weight:600}
+.btn.icon{width:32px;padding:0;justify-content:center}
+.btn.dis{border-color:#bbb;color:#999;background:#f3f3f3}
+.btn.split{padding-right:0}
+.btn.split .arr{border-left:1.5px solid #222;height:100%;display:flex;align-items:center;padding:0 8px;margin-left:6px}
+.field{height:32px;border:1.5px solid #222;border-radius:4px;background:#fff;padding:0 8px;display:flex;align-items:center;gap:6px;color:#777}
+.field.dis{border-color:#bbb;background:#f3f3f3;color:#aaa}
+.select{height:32px;border:1.5px solid #222;border-radius:4px;background:#fff;padding:0 8px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.select:after{content:"▾";margin-left:4px}
+.select.dis{border-color:#bbb;color:#999;background:#f3f3f3}
+.seg{display:inline-flex;border:1.5px solid #222;border-radius:4px;overflow:hidden;font-size:12px}
+.seg span{padding:5px 12px}
+.seg span+span{border-left:1.5px solid #222}
+.seg.dis,.seg.dis span+span{border-color:#bbb;color:#999;background:#f3f3f3}
+.note{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#000;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;vertical-align:middle;flex:none;font-style:normal}
+.notes{columns:2;column-gap:40px;font-size:12.5px;max-width:1280px;margin-top:16px;padding-left:0;list-style:none}
+.notes li{margin-bottom:8px;break-inside:avoid;display:flex;gap:8px}
+.muted{color:#666}
+.fh{height:44px;flex:none;display:flex;align-items:baseline;gap:12px;padding:12px 16px 0}
+.wave{height:140px;flex:none;margin:0 16px;border:1.5px dashed #aaa;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#666}
+.transport{height:48px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px}
+.time{font-variant-numeric:tabular-nums;font-size:13px;margin:0 8px;color:#999}
+.chainbar{height:44px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;border-top:1px solid #d0d0d0}
+.chainbar .h{font-size:15px;font-weight:600}
+.stack{flex:1;overflow:hidden;padding:8px 16px;background:#f7f7f8;border-top:1px solid #e3e3e3;display:flex}
+.exportbar{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;border-top:1px solid #bbb;background:#fff}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px;color:#333}
+.empty .ic{font-size:32px;line-height:1}
+.empty .hl{font-size:18px;font-weight:600}
+.pill{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1.5px solid #222;border-radius:16px;background:#fff;font-weight:600}
+.link{text-decoration:underline;font-weight:600}
+.drop{position:absolute;inset:8px;border:3px dashed #222;border-radius:8px;background:rgba(255,255,255,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:600;gap:8px}
+</style>
+</head>
+<body>
+<h1>01 · Main window – first run (no folder)</h1>
+<p class="sub">What a new user sees on first launch, or when the last folder no longer exists. Everything points to the two next steps: <b>open a folder</b> and <b>pick an effect</b>. The chain can be built before any file is loaded (UC-03 4a). Use cases UC-10, UC-01, UC-06.</p>
+<div class="legend"><span><span class="btn">Button</span> solid dark outline = interactive</span><span><span class="btn dis">Disabled</span> light outline = disabled (reason given)</span><span><span class="note">1</span> annotation</span></div>
+
+<div class="win">
+  <div class="titlebar"><span>Audio Effects</span><span class="wc">–☐✕</span></div>
+  <div class="toolbar">
+    <span class="btn split">📂 Open folder<span class="arr">▾</span></span>
+    <span class="muted">No folder open</span>
+    <span class="sp"></span>
+    <span class="btn icon">⌨</span><span class="btn icon">≡</span>
+  </div>
+  <div class="main">
+    <div class="lib">
+      <div style="padding:8px"><div class="field dis">🔍 Filter files</div></div>
+      <div class="empty">
+        <div class="ic">📁</div>
+        <div class="hl">Open a folder of audio files</div>
+        <div class="muted">WAV, FLAC, OGG and MP3 files will be listed here.<br>You can also drag a folder onto this window.</div>
+        <span class="btn primary">Open folder…</span><i class="note">1</i>
+      </div>
+    </div>
+    <div class="ws">
+      <div class="fh"><b style="font-size:16px;color:#888">No file loaded</b></div>
+      <div class="wave">Select a file on the left to hear it.<i class="note" style="margin-left:8px">2</i></div>
+      <div class="transport">
+        <span class="btn icon dis" title="Select a file to play">▶</span>
+        <span class="btn icon dis">■</span>
+        <span class="time">0:00 / 0:00</span>
+        <span class="seg dis" title="Add or turn on an effect to compare"><span>Original</span><span>Processed</span></span>
+      </div>
+      <div class="chainbar">
+        <span class="h">Effect chain</span><span class="muted">No effects</span>
+        <span class="sp"></span>
+        <span class="select">Profile: None</span>
+        <span class="btn dis" title="Add an effect first">Save as profile…</span>
+        <span class="btn">＋ Add effect</span>
+      </div>
+      <div class="stack">
+        <div class="empty">
+          <div class="hl" style="font-size:16px">Start with a profile or add an effect</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            <span class="pill">Cave</span><span class="pill">Radio voice</span><span class="pill">Ghostly whisper</span><span class="pill">Chipmunk</span><i class="note">3</i>
+          </div>
+          <div><span class="link">Browse all profiles ▾</span> <span class="muted">&nbsp;or&nbsp;</span> <span class="btn">＋ Add effect</span></div>
+        </div>
+      </div>
+      <div class="exportbar">
+        <span class="muted">Load a file to export</span><i class="note">4</i>
+        <span class="sp"></span>
+        <span class="muted">Format</span><span class="select">Same as source</span>
+        <span class="btn dis" title="Load a file to export">Export</span>
+      </div>
+    </div>
+  </div>
+  <div class="statusbar"><span>No folder open</span><span>Limiter on</span><span>Standard mode</span></div>
+</div>
+
+<h2>Variant: dragging a folder over the window</h2>
+<div class="win" style="width:640px;height:300px">
+  <div class="titlebar"><span>Audio Effects</span><span class="wc">–☐✕</span></div>
+  <div style="flex:1;position:relative;background:#f7f7f8">
+    <div class="drop"><div>📁 Drop to open this folder</div><div class="muted" style="font-size:13px;font-weight:400">Drop a file to open its folder and load it</div></div>
+  </div>
+</div>
+
+<h2>Annotations</h2>
+<ol class="notes">
+<li><span class="note">1</span><span><b>Library empty state.</b> The primary action, Open folder…, opens the system folder picker starting in Music. If the last folder has gone missing, an extra line reads "Your last folder (D:\Old) is no longer available."</span></li>
+<li><span class="note">2</span><span><b>Workspace with no file</b>: Play, Stop and A/B are disabled; their tooltips give the reason ("Select a file to play"). No preview status chip is shown.</span></li>
+<li><span class="note">3</span><span><b>Quick-start chips</b>, one per built-in profile, shown only while the chain is empty. One click applies the profile (same as Profile ▾ → Cave). Part of the 6-click G2 path: Open folder → pick folder → Select Folder → file → Cave → Export.</span></li>
+<li><span class="note">4</span><span><b>Export bar</b> shows why Export is disabled, as text, not only as a tooltip. Once a file is loaded the text changes to "Turn on at least one effect to export" or the proposed name.</span></li>
+</ol>
+</body>
+</html>

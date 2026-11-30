@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>05 Save profile dialog · Audio Effects wireframe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#e6e6e9;color:#1b1b1f;font:13px/1.4 "Segoe UI",Arial,sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:28px 0 8px}
+p.sub{margin:0 0 12px;color:#555;max-width:1280px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#444;margin-bottom:16px;align-items:center}
+.legend .btn{height:22px;font-size:11px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1.5px solid #222;border-radius:4px;background:#fff;font:inherit;color:#1b1b1f;white-space:nowrap}
+.btn.primary{background:#2b2b2b;color:#fff;font-weight:600}
+.note{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#000;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;vertical-align:middle;flex:none;font-style:normal}
+.notes{columns:2;column-gap:40px;font-size:12.5px;max-width:1280px;margin-top:16px;padding-left:0;list-style:none}
+.notes li{margin-bottom:8px;break-inside:avoid;display:flex;gap:8px}
+.muted{color:#666}
+.gallery{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.cap{font-size:12px;font-weight:700;margin:0 0 6px;color:#333;display:flex;gap:6px;align-items:center}
+.dialog{background:#fff;border:1px solid #555;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.28);width:440px}
+.dialog .dt{padding:14px 16px 4px;font-size:16px;font-weight:600;display:flex;gap:8px;align-items:center}
+.dialog .dt .x{margin-left:auto;font-size:14px;color:#555}
+.dialog .db{padding:8px 16px 16px}
+.dialog .df{padding:12px 16px;border-top:1px solid #ddd;display:flex;justify-content:flex-end;gap:8px;background:#f7f7f8;border-radius:0 0 6px 6px}
+.lbl{display:flex;justify-content:space-between;font-weight:600;font-size:12.5px;margin:8px 0 4px}
+.lbl span{font-weight:400;color:#666;font-variant-numeric:tabular-nums}
+.input{height:32px;border:1.5px solid #222;border-radius:4px;padding:0 8px;display:flex;align-items:center;background:#fff}
+.input.focus{outline:2px solid #000;outline-offset:1px}
+.input.err{border:2.5px solid #000}
+.area{height:72px;border:1.5px solid #222;border-radius:4px;padding:6px 8px;color:#777;background:#fff}
+.caret{border-left:1px solid #000;height:15px;margin-left:1px}
+.msg{font-size:12px;margin-top:4px;display:flex;gap:6px}
+.msg.err{font-weight:600}
+.warn{font-size:12px;margin-top:6px;padding:6px 8px;border:1px solid #888;border-left:4px solid #555;background:#f3f3f3;display:flex;gap:6px}
+.summary{font-size:12px;color:#555;margin-top:12px;padding-top:8px;border-top:1px solid #eee}
+</style>
+</head>
+<body>
+<h1>05 · D2 Save profile</h1>
+<p class="sub">Opened from Profile ▾ → <i>Save current chain as profile…</i> or Ctrl+Shift+S. Use case UC-05; rules BR-14 and 06 §2.1 (name 1–60 characters, unique case-insensitively, can't reuse a built-in name). Validation behaviour is in §9 of the UI document.</p>
+<div class="legend"><span><span class="btn">Button</span> interactive</span><span>Thick black outline on a field = error state (with an icon and message, never colour alone)</span><span><span class="note">1</span> annotation</span></div>
+
+<div class="gallery">
+  <div>
+    <div class="cap">A · Default <i class="note">1</i></div>
+    <div class="dialog">
+      <div class="dt">Save as profile<span class="x">✕</span></div>
+      <div class="db">
+        <div class="lbl">Name <span>13 / 60</span></div>
+        <div class="input focus">Podcast warm<span class="caret"></span></div>
+        <div class="lbl">Description (optional)</div>
+        <div class="area">Room reverb and short echo for voice-overs</div>
+        <div class="summary">4 effects: Reverb → Echo → Low-pass filter → High-pass filter (off)</div>
+      </div>
+      <div class="df"><span class="btn primary">Save</span><span class="btn">Cancel</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">B · Error: clashes with a built-in profile <i class="note">2</i></div>
+    <div class="dialog">
+      <div class="dt">Save as profile<span class="x">✕</span></div>
+      <div class="db">
+        <div class="lbl">Name <span>4 / 60</span></div>
+        <div class="input err focus">cave<span class="caret"></span></div>
+        <div class="msg err">⚠ "Cave" is a built-in profile. Choose another name.</div>
+        <div class="lbl">Description (optional)</div>
+        <div class="area"></div>
+        <div class="summary">4 effects: Reverb → Echo → Low-pass filter → High-pass filter (off)</div>
+      </div>
+      <div class="df"><span class="btn primary">Save</span><span class="btn">Cancel</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">C · Error: empty name after pressing Save</div>
+    <div class="dialog">
+      <div class="dt">Save as profile<span class="x">✕</span></div>
+      <div class="db">
+        <div class="lbl">Name <span>0 / 60</span></div>
+        <div class="input err focus"><span class="caret"></span></div>
+        <div class="msg err">⚠ Enter a name for this profile.</div>
+        <div class="lbl">Description (optional)</div>
+        <div class="area"></div>
+      </div>
+      <div class="df"><span class="btn primary">Save</span><span class="btn">Cancel</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">D · Warning: replaces an existing user profile <i class="note">3</i></div>
+    <div class="dialog">
+      <div class="dt">Save as profile<span class="x">✕</span></div>
+      <div class="db">
+        <div class="lbl">Name <span>12 / 60</span></div>
+        <div class="input focus">podcast WARM<span class="caret"></span></div>
+        <div class="warn">⚠ You already have a profile called "Podcast warm". Saving will replace it.</div>
+        <div class="lbl">Description (optional)</div>
+        <div class="area">Room reverb and short echo for voice-overs</div>
+      </div>
+      <div class="df"><span class="btn primary">Replace</span><span class="btn">Cancel</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">E · Write failed <i class="note">4</i></div>
+    <div class="dialog">
+      <div class="dt">Save as profile<span class="x">✕</span></div>
+      <div class="db">
+        <div class="lbl">Name <span>13 / 60</span></div>
+        <div class="input">Podcast warm</div>
+        <div class="lbl">Description (optional)</div>
+        <div class="area"></div>
+        <div class="warn" style="border-left-color:#000;font-weight:600">⊗ Couldn't save the profile. The data folder may be read-only.</div>
+      </div>
+      <div class="df"><span class="btn primary">Try again</span><span class="btn">Cancel</span></div>
+    </div>
+  </div>
+</div>
+
+<h2>Annotations</h2>
+<ol class="notes">
+<li><span class="note">1</span><span>Focus starts in <b>Name</b>, pre-filled with the current user profile's name (empty if the chain came from a built-in or from scratch). The character counter is always visible. A read-only <b>summary</b> of the chain confirms what will be saved. Enter = Save, Esc = Cancel.</span></li>
+<li><span class="note">2</span><span>Validation runs <b>on Save first</b>, then live once an error has been shown. The Save button stays enabled. The error text sits under the field, is linked to it as its accessible description, and is announced. Focus stays in the field. Comparison is case-insensitive and trimmed.</span></li>
+<li><span class="note">3</span><span>A clash with one of <b>your own</b> profiles is a warning, not an error, and appears as you type. The button changes to <b>Replace</b> (refinement R2, replacing the extra dialog in UC-05 2a). The stored name takes the new spelling; the profile keeps its id.</span></li>
+<li><span class="note">4</span><span>If the write fails, the dialog stays open with what you typed (UC-05 3a); nothing is saved. On success the dialog closes, the toast "Saved profile 'Podcast warm'" appears, and the Profile ▾ label drops "• modified".</span></li>
+</ol>
+</body>
+</html>
