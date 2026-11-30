@@ -13,12 +13,13 @@
       "Bash(git add:*)", "Bash(git commit:*)", "Bash(git fetch:*)", "Bash(git pull --ff-only:*)",
       "Bash(git stash:*)",
       "Bash(gh pr view:*)", "Bash(gh pr list:*)", "Bash(gh pr checks:*)",
-      "Bash(gh run list:*)", "Bash(gh run view:*)"
-    ],
-    "ask": [
-      "Bash(uv add:*)", "Bash(uv remove:*)", "Bash(uv lock:*)",
+      "Bash(gh run list:*)", "Bash(gh run view:*)",
       "Bash(git push:*)", "Bash(git rebase:*)", "Bash(git reset:*)", "Bash(git tag:*)",
       "Bash(gh pr create:*)", "Bash(gh pr merge:*)", "Bash(gh release:*)"
+
+    ],
+    "ask": [
+      "Bash(uv add:*)", "Bash(uv remove:*)", "Bash(uv lock:*)"
     ],
     "deny": [
       "Bash(git push --force:*)", "Bash(git push -f:*)",

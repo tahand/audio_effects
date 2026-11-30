@@ -4,7 +4,7 @@
 
 **Audio Effects** is a portable Windows 10/11 x64 desktop app, shipped as **one `.exe`**. A home user opens a folder, loads an audio file (WAV, FLAC, OGG or MP3), builds an ordered chain of effects, previews it with an Original/Processed A/B switch, and exports a **new** file named `<name>_effect[_n].<ext>`. Sources are never overwritten. Chains can be saved as versioned JSON **profiles**. The app is offline, collects no telemetry and is licensed GPLv3.
 
-**Status:** the design is approved and the project is **not yet scaffolded**. Start with the tasks in [docs/design/08-claude-handoff.md §8](docs/design/08-claude-handoff.md#8-first-tasks-for-claude-code).
+**Status:** the design is approved. The scaffold, tooling and CI (08 §8 T1–T3) are merged. Continue with the next open task in [docs/design/08-claude-handoff.md §8](docs/design/08-claude-handoff.md#8-first-tasks-for-claude-code).
 
 ## Technology stack
 
