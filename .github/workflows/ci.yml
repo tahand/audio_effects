@@ -1,0 +1,56 @@
+# CI on every push and pull request (ADR 0008, 08 §4).
+# The job is named `ci`: that is the status check branch protection requires (08 §10).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ci
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install (locked)
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check --output-format=github .
+
+      - name: Format check
+        run: uv run ruff format --check .
+
+      - name: Type check
+        run: uv run pyright
+
+      - name: Layer check
+        run: uv run lint-imports
+
+      - name: Tests
+        run: uv run pytest -m "not perf" --cov=audio_effects --cov-report=term-missing
+
+      - name: Performance tests (warn only)
+        continue-on-error: true
+        run: uv run pytest -m perf
+
+      # Added by spike S0 (08 §8 T4) once packaging/AudioEffects.spec exists:
+      #   PyInstaller build -> exe size check (<= 120 MB) -> AudioEffects.exe --self-test
+      #   -> upload the exe as an artifact.

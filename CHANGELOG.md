@@ -15,3 +15,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - GPLv3 licence, third-party notices stub, README privacy and SmartScreen notes.
 - Tooling: ruff, pyright (strict for the core packages), pytest markers and fixtures, coverage,
   and import-linter layer contracts, with one smoke test per test level (08 §8 T2).
+- CI on `windows-latest` (lint, format, types, layers, tests), a stubbed tag-driven draft release
+  workflow with checksums and build provenance, and Dependabot (08 §8 T3).
