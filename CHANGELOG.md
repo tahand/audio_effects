@@ -17,3 +17,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and import-linter layer contracts, with one smoke test per test level (08 §8 T2).
 - CI on `windows-latest` (lint, format, types, layers, tests), a stubbed tag-driven draft release
   workflow with checksums and build provenance, and Dependabot (08 §8 T3).
+- One-file Windows exe build from `packaging/AudioEffects.spec` (no UPX, unused Qt removed,
+  version info, icon, start-up splash), and a `--self-test` that checks NumPy, pedalboard,
+  PortAudio and Qt. CI builds the exe, checks its size (≤ 120 MB) and self-tests it (spike S0,
+  08 §8 T4).

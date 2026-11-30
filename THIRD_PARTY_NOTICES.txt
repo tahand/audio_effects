@@ -42,6 +42,10 @@ PyInstaller bootloader
     Licence: GPL-2.0-or-later with the PyInstaller bootloader exception
     Source:  https://github.com/pyinstaller/pyinstaller
 
+Tcl/Tk (used by the PyInstaller start-up splash screen)
+    Licence: Tcl/Tk licence (BSD-style)
+    Source:  https://www.tcl-lang.org/
+
 Artwork
 -------
 

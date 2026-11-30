@@ -162,6 +162,8 @@ source_modules = [
     "audio_effects.ui",
 ]
 forbidden_modules = ["sounddevice"]
+# The rule is about who imports it directly: services may call playback, which uses it.
+allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]
 name = "pedalboard only in effects, engine and the library/export codec adapters"
@@ -175,6 +177,8 @@ source_modules = [
     "audio_effects.ui",
 ]
 forbidden_modules = ["pedalboard"]
+# Direct imports only: services may call engine, which uses it.
+allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]
 name = "domain imports nothing else from audio_effects"

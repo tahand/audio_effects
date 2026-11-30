@@ -1,6 +1,4 @@
 # Tag-driven draft release (ADR 0008).
-# STUB: the build step needs packaging/AudioEffects.spec, which spike S0 adds (08 §8 T4).
-# Until then a tag push fails at the build step and creates no release.
 name: Release
 
 on:
@@ -40,7 +38,13 @@ jobs:
         run: uv run pyinstaller packaging\AudioEffects.spec --noconfirm --clean
 
       - name: Self-test the exe
-        run: .\dist\AudioEffects.exe --self-test
+        shell: pwsh
+        # A windowed exe does not set $LASTEXITCODE, so wait for it explicitly (see ci.yml).
+        run: |
+          $p = Start-Process dist\AudioEffects.exe -ArgumentList "--self-test" -Wait -PassThru `
+            -NoNewWindow -RedirectStandardOutput selftest.out -RedirectStandardError selftest.err
+          Get-Content selftest.out, selftest.err
+          if ($p.ExitCode -ne 0) { throw "The self-test failed." }
 
       - name: Stage release files
         shell: pwsh
