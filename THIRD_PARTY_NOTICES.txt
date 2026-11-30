@@ -1,0 +1,50 @@
+Audio Effects - third-party notices
+===================================
+
+Audio Effects is licensed under the GNU General Public License, version 3 or later
+(see LICENSE). It bundles the following third-party software. The full licence texts are
+shipped with the application and shown in Help > About.
+
+STATUS: stub. Each entry must be completed (exact version, copyright line, licence text and,
+for LGPL components, the source offer and relinking notes) before the first release (US-09).
+
+Runtime dependencies
+--------------------
+
+PySide6-Essentials (Qt for Python) and Qt 6
+    Licence: LGPL-3.0-only (also available under GPL and commercial licences)
+    Source:  https://code.qt.io/
+
+pedalboard (Spotify)
+    Licence: GPL-3.0
+    Source:  https://github.com/spotify/pedalboard
+    Bundles JUCE (GPL-3.0 / commercial), and codec libraries including libmp3lame (LGPL),
+    libvorbis and libogg (BSD-3-Clause), FLAC (BSD-3-Clause) and Rubber Band (GPL).
+    TODO: confirm the exact bundled list for the pinned version.
+
+NumPy
+    Licence: BSD-3-Clause (bundled OpenBLAS: BSD-3-Clause)
+    Source:  https://github.com/numpy/numpy
+
+sounddevice
+    Licence: MIT
+    Source:  https://github.com/spatialaudio/python-sounddevice
+    Bundles PortAudio (MIT-style licence): https://www.portaudio.com/
+
+Python 3.12 (CPython)
+    Licence: PSF License Agreement
+    Source:  https://www.python.org/
+
+Build tools whose code ends up in the executable
+------------------------------------------------
+
+PyInstaller bootloader
+    Licence: GPL-2.0-or-later with the PyInstaller bootloader exception
+    Source:  https://github.com/pyinstaller/pyinstaller
+
+Artwork
+-------
+
+Lucide icons (not yet added)
+    Licence: ISC
+    Source:  https://github.com/lucide-icons/lucide
