@@ -51,6 +51,34 @@ jobs:
         continue-on-error: true
         run: uv run pytest -m perf
 
-      # Added by spike S0 (08 §8 T4) once packaging/AudioEffects.spec exists:
-      #   PyInstaller build -> exe size check (<= 120 MB) -> AudioEffects.exe --self-test
-      #   -> upload the exe as an artifact.
+      - name: Build the exe
+        run: uv run pyinstaller packaging\AudioEffects.spec --noconfirm --clean
+
+      - name: Check exe size (G7, ADR 0007)
+        shell: pwsh
+        run: |
+          $mb = [math]::Round((Get-Item dist\AudioEffects.exe).Length / 1MB, 1)
+          "AudioEffects.exe is $mb MB (limit 120 MB)" | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
+          if ($mb -gt 120) { throw "The exe is over the 120 MB limit." }
+
+      - name: Self-test the exe
+        shell: pwsh
+        # A windowed (GUI) exe does not block the shell or set $LASTEXITCODE, so wait for
+        # it explicitly and capture its output through redirection.
+        run: |
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          $p = Start-Process dist\AudioEffects.exe -ArgumentList "--self-test" -Wait -PassThru `
+            -NoNewWindow -RedirectStandardOutput selftest.out -RedirectStandardError selftest.err
+          $sw.Stop()
+          Get-Content selftest.out, selftest.err
+          "Self-test exit code $($p.ExitCode) after $([math]::Round($sw.Elapsed.TotalSeconds, 1)) s (includes unpacking)" |
+            Tee-Object -Append $env:GITHUB_STEP_SUMMARY
+          if ($p.ExitCode -ne 0) { throw "The self-test failed." }
+
+      - name: Upload the exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: AudioEffects-${{ github.sha }}
+          path: dist/AudioEffects.exe
+          retention-days: 14
+          if-no-files-found: error
