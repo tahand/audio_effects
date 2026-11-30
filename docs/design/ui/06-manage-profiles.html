@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>06 Manage profiles dialog · Audio Effects wireframe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#e6e6e9;color:#1b1b1f;font:13px/1.4 "Segoe UI",Arial,sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:28px 0 8px}
+p.sub{margin:0 0 12px;color:#555;max-width:1280px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#444;margin-bottom:16px;align-items:center}
+.legend .btn{height:22px;font-size:11px}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1.5px solid #222;border-radius:4px;background:#fff;font:inherit;color:#1b1b1f;white-space:nowrap}
+.btn.primary{background:#2b2b2b;color:#fff;font-weight:600}
+.btn.dis{border-color:#bbb;color:#999;background:#f3f3f3}
+.btn.danger{border-width:2.5px;font-weight:600}
+.btn.focus{outline:2px solid #000;outline-offset:2px}
+.note{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#000;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;vertical-align:middle;flex:none;font-style:normal}
+.notes{columns:2;column-gap:40px;font-size:12.5px;max-width:1280px;margin-top:16px;padding-left:0;list-style:none}
+.notes li{margin-bottom:8px;break-inside:avoid;display:flex;gap:8px}
+.muted{color:#666}
+.tag{display:inline-block;border:1px solid #888;border-radius:3px;padding:0 4px;font-size:10px;color:#444;line-height:15px;white-space:nowrap}
+.gallery{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.cap{font-size:12px;font-weight:700;margin:0 0 6px;color:#333;display:flex;gap:6px;align-items:center}
+.dialog{background:#fff;border:1px solid #555;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.dialog .dt{padding:14px 16px 8px;font-size:16px;font-weight:600;display:flex;gap:8px;align-items:center}
+.dialog .dt .x{margin-left:auto;font-size:14px;color:#555}
+.dialog .db{padding:8px 16px 16px}
+.dialog .df{padding:12px 16px;border-top:1px solid #ddd;display:flex;justify-content:flex-end;gap:8px;background:#f7f7f8;border-radius:0 0 6px 6px}
+.cols{display:flex;gap:16px;height:400px}
+.list{width:280px;border:1.5px solid #222;border-radius:4px;display:flex;flex-direction:column}
+.list .items{flex:1;overflow:hidden}
+.list .mh{padding:8px 10px 2px;font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.04em}
+.list .it{padding:6px 10px;display:flex;align-items:center;gap:6px;min-height:30px}
+.list .it.sel{background:#d6d6d6;font-weight:700}
+.list .foot{border-top:1px solid #ccc;padding:8px;display:flex;gap:8px}
+.inline{border:1.5px solid #000;outline:2px solid #000;outline-offset:1px;background:#fff;padding:2px 6px;flex:1;border-radius:3px}
+.det{flex:1;display:flex;flex-direction:column;gap:10px}
+.det h3{margin:0;font-size:16px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:12.5px}
+.kv span:nth-child(odd){color:#666}
+.chain{border:1px solid #ccc;border-radius:4px;padding:8px 10px;background:#f7f7f8;font-size:12.5px}
+.chain ol{margin:4px 0 0;padding-left:20px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.banner{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid #888;border-left:5px solid #222;background:#f1f1f1;font-size:12px}
+</style>
+</head>
+<body>
+<h1>06 · D3 Manage profiles &amp; D4 Confirm delete</h1>
+<p class="sub">Opened from Profile ▾ → <i>Manage profiles…</i>. Use cases UC-06, UC-07, UC-08; state model ST-3. Built-in profiles are read-only (BR-14); profiles from a newer version are read-only (BR-16).</p>
+<div class="legend"><span><span class="btn">Button</span> interactive</span><span><span class="btn dis">Disabled</span> disabled with reason in tooltip</span><span><span class="note">1</span> annotation</span></div>
+
+<div class="gallery">
+  <div>
+    <div class="cap">A · A user profile selected <i class="note">1</i></div>
+    <div class="dialog" style="width:760px">
+      <div class="dt">Manage profiles<span class="x">✕</span></div>
+      <div class="db">
+        <div class="cols">
+          <div class="list">
+            <div class="items">
+              <div class="mh">Built-in</div>
+              <div class="it">Cave</div>
+              <div class="it">Chipmunk</div>
+              <div class="it">Ghostly whisper</div>
+              <div class="it">Radio voice</div>
+              <div class="mh">My profiles</div>
+              <div class="it">Night drive<span class="sp"></span><span class="tag">🔒 read-only</span></div>
+              <div class="it sel">Podcast warm</div>
+              <div class="it">Shimmer pad<span class="sp"></span><span class="tag">⚠ 1 unavailable</span></div>
+            </div>
+            <div class="foot"><span class="btn">⭳ Import…</span><i class="note">2</i></div>
+          </div>
+          <div class="det">
+            <h3>Podcast warm</h3>
+            <div class="muted">Room reverb and short echo for voice-overs</div>
+            <div class="chain"><b>4 effects</b><ol><li>Reverb</li><li>Echo</li><li>Low-pass filter</li><li>High-pass filter <span class="muted">(off)</span></li></ol></div>
+            <div class="kv"><span>Type</span><span>My profile</span><span>Created</span><span>30 Nov 2026, 14:10</span><span>Updated</span><span>30 Nov 2026, 14:22</span><span>File</span><span>podcast-warm.aefx.json</span></div>
+            <div class="actions">
+              <span class="btn primary">Apply</span>
+              <span class="btn">Duplicate</span>
+              <span class="btn">Rename</span>
+              <span class="btn">Delete…</span>
+              <span class="btn">⭱ Export…</span><i class="note">3</i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="df"><span class="btn">Close</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">B · A built-in profile selected <i class="note">4</i></div>
+    <div class="dialog" style="width:520px">
+      <div class="dt">Manage profiles<span class="x">✕</span></div>
+      <div class="db">
+        <div class="det">
+          <h3>Ghostly whisper <span class="tag">Built-in</span></h3>
+          <div class="chain"><b>3 effects</b><ol><li>Reverse echo</li><li>Reverb</li><li>High-pass filter</li></ol></div>
+          <div class="actions">
+            <span class="btn primary">Apply</span>
+            <span class="btn">Duplicate</span>
+            <span class="btn dis" title="Built-in profiles can't be changed. Duplicate it to make your own copy.">Rename</span>
+            <span class="btn dis" title="Built-in profiles can't be changed. Duplicate it to make your own copy.">Delete…</span>
+            <span class="btn">⭱ Export…</span>
+          </div>
+          <div class="muted" style="font-size:12px">Built-in profiles can't be changed. Duplicate it to make your own copy.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">C · A read-only profile (newer version) <i class="note">5</i></div>
+    <div class="dialog" style="width:520px">
+      <div class="dt">Manage profiles<span class="x">✕</span></div>
+      <div class="db">
+        <div class="det">
+          <h3>Night drive <span class="tag">🔒 read-only</span></h3>
+          <div class="banner">ℹ Made with a newer version of Audio Effects. It can be applied but not changed.</div>
+          <div class="chain"><b>3 effects</b><ol><li>Chorus</li><li>Echo</li><li>Low-pass filter</li></ol></div>
+          <div class="actions">
+            <span class="btn primary">Apply</span><span class="btn">Duplicate</span><span class="btn">Rename</span><span class="btn">Delete…</span><span class="btn">⭱ Export…</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">D · A profile with an unknown effect</div>
+    <div class="dialog" style="width:520px">
+      <div class="dt">Manage profiles<span class="x">✕</span></div>
+      <div class="db">
+        <div class="det">
+          <h3>Shimmer pad</h3>
+          <div class="banner">⚠ "shimmer" isn't available in this version and will be skipped when applied.</div>
+          <div class="chain"><b>3 effects</b><ol><li>Reverb</li><li>⚠ Unknown effect: shimmer</li><li>Chorus</li></ol></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">E · Inline rename (F2) <i class="note">6</i></div>
+    <div class="list" style="height:auto;background:#fff">
+      <div class="mh">My profiles</div>
+      <div class="it">Night drive</div>
+      <div class="it sel"><span class="inline">Podcast warm v2</span></div>
+      <div class="it" style="font-size:12px;font-weight:600">⚠ You already have a profile called "Podcast warm v2".</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">D4 · Confirm delete <i class="note">7</i></div>
+    <div class="dialog" style="width:400px">
+      <div class="dt">Delete profile?</div>
+      <div class="db">Delete <b>"Podcast warm"</b>? This can't be undone.</div>
+      <div class="df"><span class="btn danger">Delete</span><span class="btn primary focus">Cancel</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">Import name clash <i class="note">8</i></div>
+    <div class="dialog" style="width:440px">
+      <div class="dt">Profile name already used</div>
+      <div class="db">You already have a profile called <b>"Night drive"</b>.</div>
+      <div class="df"><span class="btn primary focus">Keep both</span><span class="btn">Replace</span><span class="btn">Cancel</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">Import rejected</div>
+    <div class="dialog" style="width:440px">
+      <div class="dt">⊗ Couldn't import the profile</div>
+      <div class="db"><b>party-mix.aefx.json</b> isn't an Audio Effects profile, or it is damaged ("chain" is missing).<br><span class="muted">Nothing was imported.</span></div>
+      <div class="df"><span class="btn primary focus">OK</span></div>
+    </div>
+  </div>
+</div>
+
+<h2>Annotations</h2>
+<ol class="notes">
+<li><span class="note">1</span><span><b>Two panes</b>: a list (sections Built-in / My profiles, alphabetical) and details. ↑/↓ selects, Enter applies, F2 renames, Delete asks to delete. Badges use text and an icon, not colour alone.</span></li>
+<li><span class="note">2</span><span><b>Import…</b> opens a file dialog filtered to *.aefx.json. The file is validated (≤ 1 MB, schema, allow-listed effects with clamped values, BR-15), migrated if older, given a new id if the id is taken, and selected in the list. Toast: "Imported 'Night drive'".</span></li>
+<li><span class="note">3</span><span><b>Apply</b> closes the dialog and replaces the chain (Undo toast). <b>Duplicate</b> creates "Podcast warm (copy)" and starts an inline rename. <b>Export…</b> opens a save dialog defaulting to Documents\podcast-warm.aefx.json.</span></li>
+<li><span class="note">4</span><span>For <b>built-ins</b>, Rename and Delete are disabled, and the reason is shown as text below the buttons as well as in the tooltip (UC-07 2a).</span></li>
+<li><span class="note">5</span><span><b>Read-only</b> (newer schema) profiles can be applied, duplicated, exported, renamed or deleted as files, but their contents are never rewritten (BR-16).</span></li>
+<li><span class="note">6</span><span><b>Inline rename</b>: same rules as the Save dialog (wireframe 05). Enter commits, Esc cancels. Renaming to an existing name is blocked with an inline message (there is no replace option when renaming).</span></li>
+<li><span class="note">7</span><span><b>Delete</b> is the only destructive action that asks first. <b>Cancel is the default</b> button, so pressing Enter by accident is safe.</span></li>
+<li><span class="note">8</span><span><b>Keep both</b> adds " (2)" to the imported name. <b>Replace</b> is hidden when the clash is with a built-in (UC-08 2a).</span></li>
+</ol>
+</body>
+</html>

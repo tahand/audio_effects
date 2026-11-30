@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>08 Settings dialog · Audio Effects wireframe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#e6e6e9;color:#1b1b1f;font:13px/1.4 "Segoe UI",Arial,sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:28px 0 8px}
+p.sub{margin:0 0 12px;color:#555;max-width:1280px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#444;margin-bottom:16px;align-items:center}
+.legend .btn{height:22px;font-size:11px}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1.5px solid #222;border-radius:4px;background:#fff;font:inherit;color:#1b1b1f;white-space:nowrap}
+.btn.primary{background:#2b2b2b;color:#fff;font-weight:600}
+.switch{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;flex:none}
+.switch i{width:34px;height:18px;border:1.5px solid #222;border-radius:9px;position:relative;background:#2b2b2b;display:inline-block}
+.switch i:after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+.switch.off i{background:#fff}
+.switch.off i:after{left:2px;right:auto;background:#222}
+.note{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#000;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;vertical-align:middle;flex:none;font-style:normal}
+.notes{columns:2;column-gap:40px;font-size:12.5px;max-width:1280px;margin-top:16px;padding-left:0;list-style:none}
+.notes li{margin-bottom:8px;break-inside:avoid;display:flex;gap:8px}
+.muted{color:#666}
+.dialog{background:#fff;border:1px solid #555;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.28);width:600px}
+.dialog .dt{padding:14px 20px 8px;font-size:16px;font-weight:600;display:flex}
+.dialog .dt .x{margin-left:auto;font-size:14px;color:#555}
+.dialog .db{padding:4px 20px 16px}
+.dialog .df{padding:12px 20px;border-top:1px solid #ddd;display:flex;justify-content:flex-end;gap:8px;background:#f7f7f8;border-radius:0 0 6px 6px}
+.sec{border-top:1px solid #e3e3e3;padding:12px 0}
+.sec:first-child{border-top:0}
+.sec h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#444}
+.set{display:flex;gap:16px;align-items:flex-start;margin-bottom:8px}
+.set .t{flex:1}
+.set .t b{display:block;font-size:13px}
+.set .t span{font-size:12px;color:#555}
+.path{font-family:Consolas,monospace;font-size:12px;background:#f3f3f3;border:1px solid #ccc;border-radius:3px;padding:4px 6px;margin-top:4px;user-select:all}
+</style>
+</head>
+<body>
+<h1>08 · D5 Settings</h1>
+<p class="sub">Opened from ≡ → <i>Settings…</i> or Ctrl+,. Changes apply immediately and are saved to settings.json (06 §2.3), so the dialog has only <b>Close</b>. There is no theme setting: the app follows Windows light/dark mode (brief assumption 10). Use case UC-10 (data root); rules BR-07, BR-17.</p>
+<div class="legend"><span><span class="btn">Button</span> interactive</span><span><span class="note">1</span> annotation</span></div>
+
+<div class="dialog">
+  <div class="dt">Settings<span class="x">✕</span></div>
+  <div class="db">
+    <div class="sec">
+      <h3>Audio</h3>
+      <div class="set"><div class="t"><b>Safety limiter (−1 dBFS)</b><span>Prevents clipping in preview and export. Turn it off only if you'll master the file elsewhere.</span></div><span class="switch"><i></i>On</span><i class="note">1</i></div>
+    </div>
+    <div class="sec">
+      <h3>Keyboard</h3>
+      <div class="set"><div class="t"><b>Single-key shortcuts</b><span>Space plays and pauses, B switches Original/Processed, T turns the focused effect on or off. Ctrl+Space and Ctrl+B always work.</span></div><span class="switch"><i></i>On</span><i class="note">2</i></div>
+    </div>
+    <div class="sec">
+      <h3>Data folder</h3>
+      <div class="set"><div class="t"><b>Standard mode</b><span>Profiles, settings and logs are stored in your Windows user profile. To use portable mode, put a file called portable.txt next to AudioEffects.exe.</span>
+        <div class="path">C:\Users\sam\AppData\Roaming\AudioEffects</div></div><span class="btn">Open data folder</span><i class="note">3</i></div>
+    </div>
+    <div class="sec">
+      <h3>Privacy</h3>
+      <div class="set"><div class="t"><b>Recent folders</b><span>4 folders remembered. Clearing also forgets the last folder.</span></div><span class="btn">Clear recent folders</span></div>
+      <div class="muted" style="font-size:12px">Audio Effects never connects to the internet and collects no data.</div>
+    </div>
+    <div class="sec">
+      <h3>Diagnostics</h3>
+      <div class="set"><div class="t"><b>Detailed logging</b><span>Adds file names and timings to the log to help with bug reports. Logs stay on this PC.</span></div><span class="switch off"><i></i>Off</span></div>
+      <div class="set"><div class="t"><span>Logs: 3 files, 1.4 MB</span></div><span class="btn">Open logs folder</span><i class="note">4</i></div>
+    </div>
+  </div>
+  <div class="df"><span class="btn primary">Close</span></div>
+</div>
+
+<h2>Annotations</h2>
+<ol class="notes">
+<li><span class="note">1</span><span><b>Limiter</b> (BR-07, 06 assumption 3): global, on by default. When it is off, the export bar shows "⚠ Limiter off – may clip" and the status bar shows "Limiter off". Turning it off re-renders the preview.</span></li>
+<li><span class="note">2</span><span><b>Single-key shortcuts</b> can be turned off to satisfy WCAG 2.1.4 (for speech-input users, for example). Even when on, they never act while you're typing in a field or using a slider.</span></li>
+<li><span class="note">3</span><span><b>Data folder</b> shows the mode resolved at launch (BR-17). In portable mode the text reads "Portable mode: stored next to the app" with the exe-dir\data path. The path is selectable for copying.</span></li>
+<li><span class="note">4</span><span>Diagnostics follow ADR 0010: local rotating logs only, no telemetry. "Open logs folder" is also offered from error and crash dialogs.</span></li>
+</ol>
+</body>
+</html>

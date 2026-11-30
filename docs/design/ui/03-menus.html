@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>03 Menus – Add effect, Profile, card, folder, app · Audio Effects wireframe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#e6e6e9;color:#1b1b1f;font:13px/1.4 "Segoe UI",Arial,sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:28px 0 8px}
+p.sub{margin:0 0 12px;color:#555;max-width:1280px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#444;margin-bottom:16px;align-items:center}
+.legend .btn{height:22px;font-size:11px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1.5px solid #222;border-radius:4px;background:#fff;font:inherit;color:#1b1b1f;white-space:nowrap}
+.btn.split{padding-right:0}
+.btn.split .arr{border-left:1.5px solid #222;height:100%;display:flex;align-items:center;padding:0 8px;margin-left:6px;background:#ddd}
+.btn.icon{width:32px;padding:0;justify-content:center}
+.btn.pressed{background:#ddd}
+.select{height:32px;border:1.5px solid #222;border-radius:4px;background:#ddd;padding:0 8px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.select:after{content:"▴";margin-left:4px}
+.field{height:30px;border:1.5px solid #222;border-radius:4px;background:#fff;padding:0 8px;display:flex;align-items:center;gap:6px;color:#1b1b1f;outline:2px solid #000;outline-offset:1px}
+.note{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#000;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;vertical-align:middle;flex:none;font-style:normal}
+.notes{columns:2;column-gap:40px;font-size:12.5px;max-width:1280px;margin-top:16px;padding-left:0;list-style:none}
+.notes li{margin-bottom:8px;break-inside:avoid;display:flex;gap:8px}
+.muted{color:#666}
+.tag{display:inline-block;border:1px solid #888;border-radius:3px;padding:0 4px;font-size:10px;color:#444;line-height:15px;white-space:nowrap}
+.gallery{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.cap{font-size:12px;font-weight:700;margin:0 0 6px;color:#333;display:flex;gap:6px;align-items:center}
+.anchor{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.menu{background:#fff;border:1px solid #555;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.18);width:300px;padding:4px 0;font-size:12.5px}
+.menu .mh{padding:8px 12px 2px;font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.04em}
+.menu .mi{padding:6px 12px;display:flex;gap:8px;align-items:center;min-height:30px}
+.menu .mi .k{margin-left:auto;color:#666;font-size:11px}
+.menu .mi.hi{background:#d6d6d6;outline:2px solid #000;outline-offset:-2px}
+.menu .mi.dis{color:#999}
+.menu .mi .d{display:block;font-size:11px;color:#666}
+.menu .chk{width:14px;flex:none}
+.menu hr{border:0;border-top:1px solid #ddd;margin:4px 0}
+.menu .search{padding:8px 8px 4px}
+</style>
+</head>
+<body>
+<h1>03 · Menus</h1>
+<p class="sub">Popups opened from the main window (wireframe 02). All menus: arrow keys move, Enter chooses, Esc closes and returns focus to the button that opened it, and typing jumps to matching items. Use cases UC-01, UC-03, UC-05, UC-06, UC-08, UC-09.</p>
+<div class="legend"><span>Dark-highlighted row with outline = keyboard highlight</span><span>Grey text = disabled or description</span><span><span class="note">1</span> annotation</span></div>
+
+<div class="gallery">
+
+  <div class="anchor">
+    <div class="cap">M1 · Add effect <i class="note">1</i></div>
+    <span class="btn pressed">＋ Add effect</span>
+    <div class="menu" style="width:330px">
+      <div class="search"><div class="field">🔍 echo<span style="border-left:1px solid #000;height:14px"></span></div></div>
+      <div class="mh">Time-based</div>
+      <div class="mi hi"><span>Echo<span class="d">Repeats the sound after a delay</span></span></div>
+      <div class="mi"><span>Reverse echo<span class="d">Echo that swells in before each sound</span></span><span class="tag" style="margin-left:auto">Whole clip</span></div>
+      <hr>
+      <div class="mi muted" style="font-size:11px">Showing 2 of 13 effects · clear the search to see all</div>
+    </div>
+  </div>
+
+  <div class="anchor">
+    <div class="cap">M1 · Add effect, no search text <i class="note">2</i></div>
+    <span class="btn pressed">＋ Add effect</span>
+    <div class="menu" style="width:330px">
+      <div class="search"><div class="field" style="color:#777">🔍 Search effects</div></div>
+      <div class="mh">Time-based</div>
+      <div class="mi">Echo</div>
+      <div class="mi">Reverse echo<span class="tag" style="margin-left:auto">Whole clip</span></div>
+      <div class="mi">Reverb</div>
+      <div class="mh">Tone &amp; filter</div>
+      <div class="mi">Low-pass filter</div>
+      <div class="mi">High-pass filter</div>
+      <div class="mi">3-band EQ</div>
+      <div class="mh">Dynamics &amp; level</div>
+      <div class="mi">Volume</div>
+      <div class="mi">Normalise<span class="tag" style="margin-left:auto">Whole clip</span></div>
+      <div class="mi">Compressor</div>
+      <div class="mh">Character</div>
+      <div class="mi">Distortion</div>
+      <div class="mi">Telephone / Radio</div>
+      <div class="mh">Whole-clip</div>
+      <div class="mi">Reverse<span class="tag" style="margin-left:auto">Whole clip</span></div>
+      <div class="mi">Speed<span class="tag" style="margin-left:auto">Whole clip</span></div>
+    </div>
+  </div>
+
+  <div class="anchor">
+    <div class="cap">M2 · Profile menu <i class="note">3</i></div>
+    <span class="select">Profile: Cave • modified</span>
+    <div class="menu" style="width:320px">
+      <div class="mh">Built-in</div>
+      <div class="mi"><span class="chk">✓</span>Cave</div>
+      <div class="mi hi"><span class="chk"></span>Radio voice</div>
+      <div class="mi"><span class="chk"></span>Ghostly whisper</div>
+      <div class="mi"><span class="chk"></span>Chipmunk</div>
+      <div class="mh">My profiles</div>
+      <div class="mi"><span class="chk"></span>Night drive<span class="tag" style="margin-left:auto">🔒 read-only</span></div>
+      <div class="mi"><span class="chk"></span>Podcast warm</div>
+      <div class="mi"><span class="chk"></span>Shimmer pad<span class="tag" style="margin-left:auto">⚠ 1 effect unavailable</span></div>
+      <hr>
+      <div class="mi">Save current chain as profile…<span class="k">Ctrl+Shift+S</span></div>
+      <div class="mi">Import profile…</div>
+      <div class="mi">Manage profiles…</div>
+    </div>
+  </div>
+
+  <div class="anchor">
+    <div class="cap">M2 · Profile menu, no user profiles</div>
+    <span class="select">Profile: None</span>
+    <div class="menu" style="width:320px">
+      <div class="mh">Built-in</div>
+      <div class="mi"><span class="chk"></span>Cave</div>
+      <div class="mi"><span class="chk"></span>Radio voice</div>
+      <div class="mi"><span class="chk"></span>Ghostly whisper</div>
+      <div class="mi"><span class="chk"></span>Chipmunk</div>
+      <div class="mh">My profiles</div>
+      <div class="mi dis"><span class="chk"></span>No saved profiles yet</div>
+      <hr>
+      <div class="mi dis">Save current chain as profile…<span class="k">Add an effect first</span></div>
+      <div class="mi">Import profile…</div>
+      <div class="mi">Manage profiles…</div>
+    </div>
+  </div>
+
+  <div class="anchor">
+    <div class="cap">M3 · Effect card ⋯ menu <i class="note">4</i></div>
+    <span class="btn icon pressed">⋯</span>
+    <div class="menu" style="width:240px">
+      <div class="mi dis">Move up<span class="k">Alt+↑</span></div>
+      <div class="mi hi">Move down<span class="k">Alt+↓</span></div>
+      <div class="mi">Duplicate</div>
+      <div class="mi">Reset to defaults</div>
+      <hr>
+      <div class="mi">Remove<span class="k">Delete</span></div>
+    </div>
+    <div class="muted" style="font-size:11px;max-width:240px">"Move up" is disabled because this is the first card.</div>
+  </div>
+
+  <div class="anchor">
+    <div class="cap">Open folder ▾ · recent folders <i class="note">5</i></div>
+    <span class="btn split">📂 Open folder<span class="arr">▾</span></span>
+    <div class="menu" style="width:340px">
+      <div class="mh">Recent folders</div>
+      <div class="mi">D:\Samples\Podcast</div>
+      <div class="mi hi">C:\Users\…\Music\Voice memos</div>
+      <div class="mi">E:\Field recordings\2026</div>
+      <div class="mi dis">F:\USB\Loops <span class="k">(not found)</span></div>
+      <hr>
+      <div class="mi">Clear recent folders</div>
+    </div>
+  </div>
+
+  <div class="anchor">
+    <div class="cap">App menu ≡ <i class="note">6</i></div>
+    <span class="btn icon pressed">≡</span>
+    <div class="menu" style="width:260px">
+      <div class="mi">Settings…<span class="k">Ctrl+,</span></div>
+      <div class="mi">Keyboard shortcuts<span class="k">F1</span></div>
+      <div class="mi">About &amp; licences</div>
+      <hr>
+      <div class="mi">Quit<span class="k">Ctrl+Q</span></div>
+    </div>
+  </div>
+
+  <div class="anchor">
+    <div class="cap">File list · right-click menu</div>
+    <div class="menu" style="width:240px">
+      <div class="mi">Load</div>
+      <div class="mi">Show in folder</div>
+      <div class="mi">Copy path</div>
+      <hr>
+      <div class="mi">Refresh list<span class="k">F5</span></div>
+    </div>
+  </div>
+
+  <div class="anchor">
+    <div class="cap">Slider / number · right-click menu</div>
+    <div class="menu" style="width:240px">
+      <div class="mi">Reset to default (350 ms)</div>
+      <div class="mi">Copy value</div>
+    </div>
+  </div>
+
+</div>
+
+<h2>Annotations</h2>
+<ol class="notes">
+<li><span class="note">1</span><span><b>Search</b> has focus when the menu opens. Typing filters by name and description; ↓ moves into the results; Enter adds the highlighted effect at the end of the chain. Category headers are skipped by the arrow keys.</span></li>
+<li><span class="note">2</span><span>The full <b>MVP catalogue</b> (13 effects, Appendix A). v1.0 effects are added to the same categories later; there are no "coming soon" items. Whole-clip effects carry a badge with the tooltip "Needs the whole file, so preview updates can take a little longer."</span></li>
+<li><span class="note">3</span><span><b>Profile menu.</b> ✓ marks the applied profile. Choosing one replaces the chain immediately, then shows the toast "Applied Radio voice · Undo" (Ctrl+Z also works). Read-only (newer version) and unknown-effect profiles are marked with text badges, not colour alone.</span></li>
+<li><span class="note">4</span><span><b>Card menu</b> also opens with Shift+F10 on a focused card header. Remove shows an Undo toast; no confirmation.</span></li>
+<li><span class="note">5</span><span><b>Recent folders</b>: up to 10, newest first, path elided in the middle. Missing folders are shown disabled rather than silently dropped. "Clear recent folders" also clears the last folder (privacy, 06 §5).</span></li>
+<li><span class="note">6</span><span><b>App menu</b>: one compact menu instead of a classic menu bar, which keeps the toolbar short. Keyboard users reach it with F6 (toolbar region) and Tab; each item also has its own shortcut.</span></li>
+</ol>
+</body>
+</html>

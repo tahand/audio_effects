@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-30T11:43:25.539Z",
+  "stages": {
+    "brief": {
+      "include": true,
+      "depth": "standard",
+      "status": "approved",
+      "approvedAt": "2026-11-30T11:59:09.715Z",
+      "approvedHash": "db70836b29be6204f9e057d6d241cbf78fdf2991"
+    },
+    "requirements": {
+      "include": false,
+      "depth": "standard",
+      "status": "skipped"
+    },
+    "analysis": {
+      "include": true,
+      "depth": "standard",
+      "status": "approved",
+      "approvedAt": "2026-11-30T12:29:12.950Z",
+      "approvedHash": "ed33b41416d6af1fb9f8161ad42a3e6e88fbc935"
+    },
+    "usecases": {
+      "include": true,
+      "depth": "light",
+      "status": "approved",
+      "approvedAt": "2026-11-30T12:34:57.431Z",
+      "approvedHash": "42ed3942216d92c3d1afc164bc5783151b1d9d96"
+    },
+    "personas": {
+      "include": false,
+      "depth": "light",
+      "status": "skipped"
+    },
+    "process": {
+      "include": true,
+      "depth": "light",
+      "status": "approved",
+      "approvedAt": "2026-11-30T12:45:09.357Z",
+      "approvedHash": "299ecded0dc4d6f51963b8689acbb6227ec5a1ea"
+    },
+    "data": {
+      "include": true,
+      "depth": "light",
+      "status": "approved",
+      "approvedAt": "2026-11-30T12:56:17.229Z",
+      "approvedHash": "a6e1087bbd029a72aefa4a20416b82b17f439b37"
+    },
+    "ui": {
+      "include": true,
+      "depth": "thorough",
+      "status": "approved",
+      "approvedAt": "2026-11-30T15:09:28.561Z",
+      "approvedHash": "b0c1159eb07c5a60925f91a0fb8938c438866141"
+    },
+    "handoff": {
+      "include": true,
+      "depth": "standard",
+      "status": "approved",
+      "approvedAt": "2026-11-30T15:26:38.288Z",
+      "approvedHash": "6cfa1014ea96203f26ec735aef9080c4d70571c2"
+    },
+    "planning": {
+      "include": true,
+      "depth": "light",
+      "status": "approved",
+      "approvedAt": "2026-11-30T15:34:44.664Z",
+      "approvedHash": "64d8478ce39b130c0dbe510b93141d50f01f3f15"
+    }
+  },
+  "updatedAt": "2026-11-30T15:34:44.672Z"
+}

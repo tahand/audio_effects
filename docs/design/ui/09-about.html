@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>09 About &amp; licences dialog · Audio Effects wireframe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#e6e6e9;color:#1b1b1f;font:13px/1.4 "Segoe UI",Arial,sans-serif}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:28px 0 8px}
+p.sub{margin:0 0 12px;color:#555;max-width:1280px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#444;margin-bottom:16px;align-items:center}
+.legend .btn{height:22px;font-size:11px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1.5px solid #222;border-radius:4px;background:#fff;font:inherit;color:#1b1b1f;white-space:nowrap}
+.btn.primary{background:#2b2b2b;color:#fff;font-weight:600}
+.note{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#000;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;vertical-align:middle;flex:none;font-style:normal}
+.notes{columns:2;column-gap:40px;font-size:12.5px;max-width:1280px;margin-top:16px;padding-left:0;list-style:none}
+.notes li{margin-bottom:8px;break-inside:avoid;display:flex;gap:8px}
+.muted{color:#666}
+.link{text-decoration:underline;font-weight:600}
+.gallery{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.cap{font-size:12px;font-weight:700;margin:0 0 6px;color:#333;display:flex;gap:6px;align-items:center}
+.dialog{background:#fff;border:1px solid #555;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.28);width:560px}
+.dialog .dt{padding:14px 20px 8px;font-size:16px;font-weight:600;display:flex}
+.dialog .dt .x{margin-left:auto;font-size:14px;color:#555}
+.dialog .db{padding:12px 20px 16px;height:320px}
+.dialog .df{padding:12px 20px;border-top:1px solid #ddd;display:flex;justify-content:flex-end;gap:8px;background:#f7f7f8;border-radius:0 0 6px 6px}
+.tabs{display:flex;border-bottom:1.5px solid #222;padding:0 20px;gap:4px}
+.tabs span{padding:6px 14px;border:1.5px solid #222;border-bottom:0;border-radius:4px 4px 0 0;background:#eee;font-size:12.5px}
+.tabs span.on{background:#fff;font-weight:700;position:relative;top:1.5px}
+.textbox{border:1.5px solid #222;border-radius:4px;height:100%;padding:8px 10px;font-family:Consolas,monospace;font-size:11.5px;overflow:hidden;color:#333;position:relative}
+.scroll{position:absolute;right:3px;top:6px;width:7px;height:30%;background:#bbb;border-radius:4px}
+.split{display:flex;gap:12px;height:100%}
+.lst{width:200px;border:1.5px solid #222;border-radius:4px;font-size:12px}
+.lst div{padding:5px 8px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:6px}
+.lst div span{color:#666;font-size:11px}
+.lst .sel{background:#d6d6d6;font-weight:700}
+.logo{width:56px;height:56px;border:2px solid #222;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px}
+</style>
+</head>
+<body>
+<h1>09 · D6 About &amp; licences</h1>
+<p class="sub">Opened from ≡ → <i>About &amp; licences</i>. Satisfies the licence-compliance obligation (brief §6, 02 §7): GPLv3 for the app, plus the notices for every bundled component. Use case UC-09, FR-14.</p>
+<div class="legend"><span><span class="btn">Button</span> interactive; tabs and list rows are interactive too</span><span><span class="note">1</span> annotation</span></div>
+
+<div class="gallery">
+  <div>
+    <div class="cap">Tab: About <i class="note">1</i></div>
+    <div class="dialog">
+      <div class="dt">About Audio Effects<span class="x">✕</span></div>
+      <div class="tabs"><span class="on">About</span><span>Licence</span><span>Third-party notices</span></div>
+      <div class="db">
+        <div style="display:flex;gap:16px;align-items:center"><div class="logo">∿</div><div><div style="font-size:18px;font-weight:600">Audio Effects</div><div class="muted">Version 1.0.0 (build 2026-11-30, 64-bit)</div></div></div>
+        <p>Add echo, reverb and other effects to your audio files. Your originals are never changed.</p>
+        <p>Audio Effects is free software, released under the <b>GNU General Public License v3</b>. You can use, share and change it under the terms of that licence.</p>
+        <p>Source code: <span class="link">github.com/…/audio_effects</span> ↗ <i class="note">2</i></p>
+        <p class="muted" style="font-size:12px">This app doesn't connect to the internet and doesn't collect any data.</p>
+        <span class="btn">Copy version info</span> <i class="note">3</i>
+      </div>
+      <div class="df"><span class="btn primary">Close</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">Tab: Licence</div>
+    <div class="dialog">
+      <div class="dt">About Audio Effects<span class="x">✕</span></div>
+      <div class="tabs"><span>About</span><span class="on">Licence</span><span>Third-party notices</span></div>
+      <div class="db">
+        <div class="textbox"><div class="scroll"></div>GNU GENERAL PUBLIC LICENSE<br>Version 3, 29 June 2007<br><br>Copyright (C) 2007 Free Software Foundation, Inc. &lt;https://fsf.org/&gt;<br>Everyone is permitted to copy and distribute verbatim copies of this license document, but changing it is not allowed.<br><br>Preamble<br><br>The GNU General Public License is a free, copyleft license for software and other kinds of works.<br>…</div>
+      </div>
+      <div class="df"><span class="btn primary">Close</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">Tab: Third-party notices <i class="note">4</i></div>
+    <div class="dialog">
+      <div class="dt">About Audio Effects<span class="x">✕</span></div>
+      <div class="tabs"><span>About</span><span>Licence</span><span class="on">Third-party notices</span></div>
+      <div class="db">
+        <div class="split">
+          <div class="lst">
+            <div class="sel">Qt / PySide6<span>LGPLv3</span></div>
+            <div>pedalboard / JUCE<span>GPLv3</span></div>
+            <div>NumPy<span>BSD-3</span></div>
+            <div>PortAudio<span>MIT</span></div>
+            <div>sounddevice<span>MIT</span></div>
+            <div>libsndfile<span>LGPL-2.1</span></div>
+            <div>LAME<span>LGPL-2.0</span></div>
+            <div>Python<span>PSF</span></div>
+            <div>Lucide icons<span>ISC</span></div>
+          </div>
+          <div class="textbox" style="flex:1"><div class="scroll"></div>Qt for Python (PySide6) 6.8<br>Licensed under the GNU Lesser General Public License v3.<br><br>Source: https://code.qt.io/…<br><br>GNU LESSER GENERAL PUBLIC LICENSE<br>Version 3, 29 June 2007<br>…</div>
+        </div>
+      </div>
+      <div class="df"><span class="btn primary">Close</span></div>
+    </div>
+  </div>
+</div>
+
+<h2>Annotations</h2>
+<ol class="notes">
+<li><span class="note">1</span><span>Tabs: Ctrl+Tab / Ctrl+Shift+Tab or arrow keys on the tab bar. The licence texts are read-only, focusable and scrollable by keyboard (so screen readers can read them).</span></li>
+<li><span class="note">2</span><span>The <b>source link</b> opens the default browser (the app itself makes no network connection). The link has a visible ↗ and the accessible name "Source code on GitHub, opens in your browser". The exact URL is set at release time.</span></li>
+<li><span class="note">3</span><span><b>Copy version info</b> copies the version, build, Windows version and data-root mode, for bug reports. Toast: "Version info copied".</span></li>
+<li><span class="note">4</span><span>The component list and texts come from the bundled THIRD_PARTY_NOTICES (02 §7). Selecting a component shows its full licence text. The list here is indicative; Handoff produces the definitive one from the lockfile.</span></li>
+</ol>
+</body>
+</html>
